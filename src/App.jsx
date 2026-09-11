@@ -351,7 +351,7 @@ function App() {
       {
         id: 'contact',
         label: 'Contact',
-        shortName: 'Email',
+        shortName: 'Contact',
         kind: 'document',
         size: '4 K',
         icon: '/desktop-icons/contact.png',

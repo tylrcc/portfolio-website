@@ -1,10 +1,8 @@
 import React from 'react';
 import {
-  EMAIL,
   GITHUB_URL,
   LEETCODE_URL,
   LINKEDIN_URL,
-  MAILTO,
   SCHOLAR_URL,
   TWITTER_URL,
 } from '../socialLinks';
@@ -14,12 +12,6 @@ const ContactPanel = () => (
     <p className="contact-panel-lead">Reach me on the web:</p>
     <table className="contact-panel-table">
       <tbody>
-        <tr>
-          <td className="contact-panel-label">Email</td>
-          <td>
-            <a href={MAILTO}>{EMAIL}</a>
-          </td>
-        </tr>
         <tr>
           <td className="contact-panel-label">GitHub</td>
           <td>
