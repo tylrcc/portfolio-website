@@ -2,13 +2,26 @@ import React, { useEffect, useState } from 'react';
 import { isMobileViewport } from '../desktopLayout';
 
 const PDF_PATH = '/TylerRiccardiResume.pdf';
+const PDF_VIEW_SRC = `${PDF_PATH}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`;
+const IFRAME_TIMEOUT_MS = 6000;
+
+const ResumeActions = () => (
+  <p className="word95-pdf-actions">
+    <a className="retro-mac-btn word95-icon-btn" href={PDF_PATH} target="_blank" rel="noopener noreferrer">
+      Open
+    </a>
+    <a className="retro-mac-btn word95-icon-btn" href={PDF_PATH} download="TylerRiccardiResume.pdf">
+      Download
+    </a>
+  </p>
+);
 
 const ReadmeResumeApp = () => {
-  const [frameSrc, setFrameSrc] = useState(null);
-  const [loadError, setLoadError] = useState(false);
   const [mobile, setMobile] = useState(() => (
     typeof window !== 'undefined' && isMobileViewport()
   ));
+  const [iframeReady, setIframeReady] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     const onResize = () => setMobile(isMobileViewport());
@@ -20,33 +33,24 @@ const ReadmeResumeApp = () => {
     };
   }, []);
 
+  // Mobile browsers (esp. iOS) often blank PDF iframes. Skip the wait and offer Open.
   useEffect(() => {
-    let cancelled = false;
-    const blobUrlRef = { current: null };
+    if (mobile) {
+      setIframeReady(false);
+      setLoadError(false);
+      return undefined;
+    }
 
-    const load = async () => {
-      try {
-        const response = await fetch(PDF_PATH, { credentials: 'same-origin' });
-        if (!response.ok) throw new Error('bad status');
-        const blob = await response.blob();
-        if (cancelled) return;
-        blobUrlRef.current = URL.createObjectURL(blob);
-        setFrameSrc(blobUrlRef.current);
-      } catch {
-        if (!cancelled) setLoadError(true);
-      }
-    };
+    setIframeReady(false);
+    setLoadError(false);
+    const timer = window.setTimeout(() => {
+      setLoadError(true);
+    }, IFRAME_TIMEOUT_MS);
 
-    load();
-    return () => {
-      cancelled = true;
-      if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
-    };
-  }, []);
+    return () => window.clearTimeout(timer);
+  }, [mobile]);
 
-  const pdfViewSrc = frameSrc
-    ? `${frameSrc}${mobile ? '#view=FitH&toolbar=0&navpanes=0&scrollbar=0' : ''}`
-    : null;
+  const showEmbed = !mobile && !loadError;
 
   return (
     <div className={`mac-content-inner readme-resume word95${mobile ? ' word95--mobile' : ''}`}>
@@ -82,24 +86,36 @@ const ReadmeResumeApp = () => {
       </div>
 
       <div className="word95-document-shell">
-        {loadError && (
+        {mobile && (
           <div className="word95-pdf-fallback">
-            <p>Could not load the PDF in this window.</p>
-            <p>
-              <a href={PDF_PATH} download="TylerRiccardiResume.pdf">
-                Download
-              </a>
-              {' · '}
-              <a href={PDF_PATH} target="_blank" rel="noopener noreferrer">
-                Open in new tab
-              </a>
-            </p>
+            <p>Resume PDF</p>
+            <p>Tap Open to view it (phones do not embed PDFs reliably).</p>
+            <ResumeActions />
           </div>
         )}
-        {!loadError && pdfViewSrc && (
-          <iframe className="word95-resume-frame" src={pdfViewSrc} title="Tyler Riccardi resume PDF" />
+
+        {!mobile && loadError && (
+          <div className="word95-pdf-fallback">
+            <p>Could not preview the PDF in this window.</p>
+            <ResumeActions />
+          </div>
         )}
-        {!loadError && !frameSrc && <div className="word95-pdf-loading">Loading document...</div>}
+
+        {showEmbed && (
+          <>
+            {!iframeReady && <div className="word95-pdf-loading">Loading document...</div>}
+            <iframe
+              className="word95-resume-frame"
+              src={PDF_VIEW_SRC}
+              title="Tyler Riccardi resume PDF"
+              onLoad={() => {
+                setIframeReady(true);
+                setLoadError(false);
+              }}
+              style={iframeReady ? undefined : { position: 'absolute', opacity: 0, pointerEvents: 'none' }}
+            />
+          </>
+        )}
       </div>
 
       <div className="word95-statusbar">

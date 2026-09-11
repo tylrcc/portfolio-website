@@ -3035,7 +3035,21 @@ body {
   background: #f0f0f0;
 }
 
-.word95-pdf-fallback a {
+.word95-pdf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 4px 0 0;
+}
+
+.word95-pdf-actions .word95-icon-btn {
+  min-width: 72px;
+  text-decoration: none;
+  color: #000;
+}
+
+.word95-pdf-fallback a:not(.word95-icon-btn) {
   color: #0000cc;
   text-decoration: underline;
 }
