@@ -1292,11 +1292,13 @@ body {
 .work-evals-copy {
   display: flex;
   flex-direction: column;
+  gap: 8px;
   min-width: 0;
+  align-self: start;
 }
 
 .work-evals-copy .work-card-footer {
-  margin-top: auto;
+  margin-top: 4px;
 }
 
 .work-evals-wrap {
@@ -1307,10 +1309,20 @@ body {
 }
 
 /* Racketfit featured */
+.work-panel--racketfit .work-mpw-shell,
+.work-panel--racketfit .work-mpw-body--racket {
+  flex: none;
+  height: auto;
+}
+
 .work-panel--racketfit .work-mpw-body--racket {
   display: flex;
   flex-direction: column;
   padding: 14px 14px 16px;
+}
+
+.work-panel--racketfit .work-card-footer {
+  margin-top: 0;
 }
 
 .work-racket-stats {
