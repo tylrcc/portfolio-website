@@ -4,8 +4,9 @@ import {
   EQUITY_EVALS,
   FOURSEAT,
   FOURSEAT_URL,
-  MORE_PROJECTS,
   PINNED_OPENSOURCE,
+  RACKETFIT,
+  RACKETFIT_URL,
 } from '../data/workProjects';
 
 function MpwTitlebar({ title }) {
@@ -138,6 +139,38 @@ function FourSeatMiniPreview() {
   );
 }
 
+function RacketfitPreview() {
+  return (
+    <a
+      href={RACKETFIT_URL}
+      className="work-racket-preview"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <div className="work-racket-card">
+        <div className="work-racket-card-top">
+          <span className="work-racket-badge">Quiz</span>
+          <span className="work-racket-step">3 / 6</span>
+        </div>
+        <p className="work-racket-q">How often do you play?</p>
+        <div className="work-racket-choices">
+          <span>Casual weekends</span>
+          <span className="work-racket-choice--on">2–3× a week</span>
+          <span>Nearly every day</span>
+        </div>
+        <div className="work-racket-result" aria-hidden="true">
+          <span className="work-racket-result-label">Suggested</span>
+          <span className="work-racket-result-name">Pure Aero 98</span>
+          <span className="work-racket-result-meta">poly 1.25 · 52 lbs · 4 3/8</span>
+        </div>
+      </div>
+      <span className="work-fourseat-mini-caption">
+        Live app · <strong>racketfit.vercel.app</strong>
+      </span>
+    </a>
+  );
+}
+
 function EquityEvalsReport() {
   const [revealed, setRevealed] = useState(0);
 
@@ -207,35 +240,6 @@ function TremorMeshDemo() {
   );
 }
 
-function TapelineDemo() {
-  const ticks = ['142.31', '142.28', '142.35', '142.29', '142.33', '142.30', '142.32', '142.27'];
-  return (
-    <div className="work-oss-demo work-oss-demo--tape" aria-hidden="true">
-      <div className="work-oss-demo-chrome">
-        <span className="work-oss-demo-status">
-          <span className="work-oss-demo-pulse work-oss-demo-pulse--tape" />
-          FPGA · live avg
-        </span>
-        <span className="work-oss-demo-metric">42 ns/tick</span>
-      </div>
-      <div className="work-tape-scroll-wrap">
-        <div className="work-tape-scroll">
-          {[...ticks, ...ticks].map((t, i) => (
-            <span key={i} className="work-tape-tick">{t}</span>
-          ))}
-        </div>
-      </div>
-      <div className="work-tape-vwap">
-        <span className="work-tape-vwap-label">VWAP</span>
-        <div className="work-tape-vwap-track">
-          <div className="work-tape-vwap-fill" />
-        </div>
-        <span className="work-tape-vwap-num">142.302</span>
-      </div>
-    </div>
-  );
-}
-
 function LlmfitDemo() {
   const rows = [
     { model: 'Qwen3-8B Q4', fit: 'yes', tok: '48 t/s' },
@@ -264,34 +268,9 @@ function LlmfitDemo() {
   );
 }
 
-function HearthDemo() {
-  return (
-    <div className="work-oss-demo work-oss-demo--hearth" aria-hidden="true">
-      <div className="work-oss-demo-chrome">
-        <span className="work-oss-demo-status">
-          <span className="work-oss-demo-pulse" />
-          offline · redacting
-        </span>
-        <span className="work-oss-demo-metric">0 leaks</span>
-      </div>
-      <pre className="work-hearth-term">
-        <span className="work-hearth-cmd">$ hearth redact notes.md</span>
-        {'\n'}
-        <span>ssn → [REDACTED]</span>
-        {'\n'}
-        <span>api_key → [REDACTED]</span>
-        {'\n'}
-        <span className="work-hearth-ok">2 secrets scrubbed · local only</span>
-      </pre>
-    </div>
-  );
-}
-
 const OSS_DEMOS = {
   'tremor-mesh': TremorMeshDemo,
   llmfit: LlmfitDemo,
-  tapeline: TapelineDemo,
-  hearth: HearthDemo,
 };
 
 function OssProjectPanel({ project, panelIndex }) {
@@ -317,65 +296,6 @@ function OssProjectPanel({ project, panelIndex }) {
             <TechTags items={project.tech} />
             <MacButton href={project.url}>View on GitHub →</MacButton>
           </div>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function ProjectRow({ project, rowIndex }) {
-  const href = project.live || project.url;
-  const isLink = Boolean(href);
-  const Tag = isLink ? 'a' : 'div';
-  const linkProps = isLink
-    ? { href, target: '_blank', rel: 'noopener noreferrer' }
-    : {};
-  const liveDomain = project.live
-    ? project.live.replace(/^https?:\/\//, '').replace(/\/$/, '')
-    : null;
-  return (
-    <Tag
-      className={`work-oss-row${isLink ? '' : ' work-oss-row--private'}`}
-      style={{ animationDelay: `${0.08 + rowIndex * 0.05}s` }}
-      {...linkProps}
-    >
-      <span className="work-oss-row-icon" aria-hidden="true">{project.glyph}</span>
-      <span className="work-oss-row-main">
-        <span className="work-oss-row-name">{project.title}</span>
-        <span className="work-oss-row-desc">{project.description}</span>
-      </span>
-      <span className="work-oss-row-meta">
-        <span className="work-oss-row-kind">{project.kind}</span>
-        {liveDomain ? (
-          <span className="work-live-chip">{liveDomain} ↗</span>
-        ) : project.isPrivate ? (
-          <span className="work-priv-chip">Private</span>
-        ) : (
-          <span className="work-oss-row-lang">
-            {project.language}
-            {project.stars > 0 ? ` · ★ ${project.stars}` : ''}
-          </span>
-        )}
-      </span>
-      <span className="work-oss-row-go" aria-hidden="true">{isLink ? '▸' : ''}</span>
-    </Tag>
-  );
-}
-
-function ProjectsFolder() {
-  return (
-    <article className="work-panel work-panel--folder">
-      <div className="work-mpw-shell">
-        <MpwTitlebar title="Macintosh HD:tyler:Projects" />
-        <div className="work-folder-infobar" aria-hidden="true">
-          <span>{MORE_PROJECTS.length} items</span>
-          <span>github.com/tylrcc</span>
-          <span>lab folder</span>
-        </div>
-        <div className="work-oss-list work-oss-list--folder">
-          {MORE_PROJECTS.map((p, i) => (
-            <ProjectRow key={p.id} project={p} rowIndex={i} />
-          ))}
         </div>
       </div>
     </article>
@@ -452,39 +372,72 @@ const WorkApp = () => (
           </div>
         </article>
 
-        <article className="work-panel work-panel--evals">
+        <article className="work-panel work-panel--racketfit">
           <div className="work-mpw-shell">
-            <MpwTitlebar title={`Macintosh HD:Projects:${EQUITY_EVALS.name}`} />
-            <div className="work-mpw-body work-mpw-body--evals work-mpw-body--featured">
+            <MpwTitlebar title={`Macintosh HD:Projects:${RACKETFIT.name}`} />
+            <div className="work-mpw-body work-mpw-body--racket">
               <div className="work-panel-head">
-                <span className="work-panel-logo work-panel-logo--evals" aria-hidden="true">
-                  EV
+                <span className="work-panel-logo work-panel-logo--racket" aria-hidden="true">
+                  RF
                 </span>
                 <div>
-                  <p className="work-card-kicker">{EQUITY_EVALS.kicker}</p>
-                  <h3>{EQUITY_EVALS.title}</h3>
+                  <p className="work-card-kicker">{RACKETFIT.kicker}</p>
+                  <h3>{RACKETFIT.title}</h3>
                 </div>
               </div>
-              <p className="work-card-desc work-card-desc--featured">{EQUITY_EVALS.description}</p>
-              <div className="work-evals-wrap">
-                <EquityEvalsReport />
+              <p className="work-card-desc work-card-desc--featured">{RACKETFIT.description}</p>
+              <div className="work-racket-stats" aria-label="Catalog size">
+                {RACKETFIT.stats.map((stat) => (
+                  <span key={stat.label} className="work-racket-stat">
+                    <strong>{stat.value}</strong>
+                    <span>{stat.label}</span>
+                  </span>
+                ))}
               </div>
+              <RacketfitPreview />
               <div className="work-card-footer">
-                <TechTags items={EQUITY_EVALS.tech} />
-                <MacButton href={EQUITY_EVALS.url}>View on GitHub →</MacButton>
+                <TechTags items={RACKETFIT.tech} />
+                <MacButton href={RACKETFIT.live}>Open Racketfit →</MacButton>
               </div>
             </div>
           </div>
         </article>
       </div>
 
-      <div className="work-oss-grid work-oss-grid--four">
+      <article className="work-panel work-panel--evals work-panel--evals-wide">
+        <div className="work-mpw-shell">
+          <MpwTitlebar title={`Macintosh HD:Projects:${EQUITY_EVALS.name}`} />
+          <div className="work-mpw-body work-mpw-body--evals work-mpw-body--featured">
+            <div className="work-evals-layout">
+              <div className="work-evals-copy">
+                <div className="work-panel-head">
+                  <span className="work-panel-logo work-panel-logo--evals" aria-hidden="true">
+                    EV
+                  </span>
+                  <div>
+                    <p className="work-card-kicker">{EQUITY_EVALS.kicker}</p>
+                    <h3>{EQUITY_EVALS.title}</h3>
+                  </div>
+                </div>
+                <p className="work-card-desc work-card-desc--featured">{EQUITY_EVALS.description}</p>
+                <div className="work-card-footer">
+                  <TechTags items={EQUITY_EVALS.tech} />
+                  <MacButton href={EQUITY_EVALS.url}>View on GitHub →</MacButton>
+                </div>
+              </div>
+              <div className="work-evals-wrap">
+                <EquityEvalsReport />
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div className="work-oss-grid">
         {PINNED_OPENSOURCE.map((project, i) => (
           <OssProjectPanel key={project.id} project={project} panelIndex={i} />
         ))}
       </div>
-
-      <ProjectsFolder />
     </div>
 
     <ConnectBar />

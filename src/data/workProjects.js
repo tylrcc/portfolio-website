@@ -1,5 +1,6 @@
 export const FOURSEAT_URL = 'https://fourseat.dev/';
 export const GITHUB_PROFILE_URL = 'https://github.com/tylrcc';
+export const RACKETFIT_URL = 'https://racketfit.vercel.app';
 
 export const FOURSEAT = {
   id: 'fourseat',
@@ -14,7 +15,23 @@ export const FOURSEAT = {
   tech: ['React', 'Node.js', 'LLMs', 'Vercel'],
 };
 
-/** Newest research piece — featured beside Fourseat. */
+export const RACKETFIT = {
+  id: 'racketfit',
+  name: 'racketfit',
+  kicker: 'Product',
+  title: 'Racketfit',
+  url: 'https://github.com/tylrcc/racketfit',
+  live: RACKETFIT_URL,
+  description:
+    'Take a short quiz and get a full tennis setup: racket, string, tension, and grip size. 158 rackets and 49 strings.',
+  tech: ['JavaScript', 'Python', 'Vercel'],
+  stats: [
+    { label: 'Rackets', value: '158' },
+    { label: 'Strings', value: '49' },
+    { label: 'Years', value: '2016–26' },
+  ],
+};
+
 export const EQUITY_EVALS = {
   id: 'equity-evals',
   name: 'equity-research-evals',
@@ -22,7 +39,7 @@ export const EQUITY_EVALS = {
   title: 'Equity Research Evals',
   url: 'https://github.com/tylrcc/equity-research-evals',
   description:
-    'Graded suite for fundamental equity associate work: human-solved gold answers, deterministic graders, published scores. Proof, not claims.',
+    'Graded suite for fundamental equity associate work: human-solved gold answers, deterministic graders, published scores.',
   score: '98.6%',
   cases: '15/15',
   tech: ['Python', 'Evals', 'Finance'],
@@ -38,7 +55,7 @@ export const EQUITY_EVALS = {
   ],
 };
 
-/** Pinned open-source highlights. */
+/** Slim open-source row. */
 export const PINNED_OPENSOURCE = [
   {
     id: 'tremor-mesh',
@@ -58,106 +75,11 @@ export const PINNED_OPENSOURCE = [
     title: 'LLMfit',
     url: 'https://github.com/tylrcc/llmfit',
     description:
-      'Right-size local LLMs for your hardware: what runs, at what quant, how fast. Ollama, llama.cpp, MLX, LM Studio, vLLM.',
+      'Right-size local LLMs for your hardware: what runs, at what quant, how fast.',
     language: 'Python',
     stars: 2,
     tech: ['Python', 'CLI', 'Local LLM'],
     glyph: 'LF',
-  },
-  {
-    id: 'tapeline',
-    name: 'tapeline',
-    title: 'Tapeline',
-    url: 'https://github.com/tylrcc/tapeline',
-    description:
-      'FPGA core that computes live moving averages and VWAP as trades arrive, so trading software does not have to.',
-    language: 'Python',
-    stars: 0,
-    tech: ['Verilog', 'FPGA', 'HFT'],
-    glyph: 'TL',
-  },
-  {
-    id: 'hearth',
-    name: 'hearth',
-    title: 'Hearth',
-    url: 'https://github.com/tylrcc/hearth',
-    description:
-      'Local-LLM terminal tools: redact secrets and PII, search code by meaning — 100% offline.',
-    language: 'Python',
-    stars: 0,
-    tech: ['Python', 'CLI', 'Privacy'],
-    glyph: 'HH',
-  },
-];
-
-/**
- * Everything else worth a look, Finder list.
- * Racketfit stays last per portfolio preference.
- */
-export const MORE_PROJECTS = [
-  {
-    id: 'quantalgo',
-    name: 'quantalgo-propfirms',
-    title: 'Quant Algo',
-    url: 'https://github.com/tylrcc/quantalgo-propfirms',
-    description:
-      'Prop-firm research stack: walk-forward validation, factor hygiene, CVaR with turnover constraints.',
-    language: 'Python',
-    stars: 1,
-    glyph: '∑',
-    kind: 'Quant',
-  },
-  {
-    id: 'glasskin',
-    name: 'glasskin',
-    title: 'Glasskin',
-    url: null,
-    live: 'https://glasskin.vercel.app',
-    description:
-      'Snap a skincare label photo and decode endocrine disruptors, pore-cloggers, allergens, and K-beauty actives.',
-    language: 'TypeScript',
-    stars: null,
-    glyph: 'GK',
-    kind: 'Product',
-    isPrivate: true,
-  },
-  {
-    id: 'concourse',
-    name: 'concourse',
-    title: 'Concourse',
-    url: 'https://github.com/tylrcc/concourse',
-    live: 'https://starcourse.vercel.app',
-    description:
-      'Operating layer for group hospitality: venue marketplace, benchmarking insights, and a 14-market growth watchlist.',
-    language: 'HTML',
-    stars: 0,
-    glyph: 'CC',
-    kind: 'Web app',
-  },
-  {
-    id: 'pebble',
-    name: 'pebble',
-    title: 'Pebble',
-    url: 'https://github.com/tylrcc/pebble',
-    description:
-      'Personal finance app with budgets, accounts, net worth, and proactive money moves.',
-    language: 'TypeScript',
-    stars: 0,
-    glyph: 'PB',
-    kind: 'Web app',
-  },
-  {
-    id: 'racketfit',
-    name: 'racketfit',
-    title: 'Racketfit',
-    url: 'https://github.com/tylrcc/racketfit',
-    live: 'https://racketfit.vercel.app',
-    description:
-      'Quiz → full tennis setup: racket, string, tension, grip. 158 rackets and 49 strings.',
-    language: 'JavaScript',
-    stars: 1,
-    glyph: 'RF',
-    kind: 'Web app',
   },
 ];
 
