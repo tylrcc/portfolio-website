@@ -75,6 +75,7 @@ function LazyPane({ children, minHeight = 420 }) {
 function App() {
   const [booted, setBooted] = useState(false);
   const [showAppStickies, setShowAppStickies] = useState(false);
+  const [showIntroSticky, setShowIntroSticky] = useState(true);
   const [windows, setWindows] = useState([]);
   const [activeWindow, setActiveWindow] = useState(null);
   const [selectedIcon, setSelectedIcon] = useState(null);
@@ -158,6 +159,7 @@ function App() {
     setWindows([]);
     setActiveWindow(null);
     setShowAppStickies(false);
+    setShowIntroSticky(true);
     setBooted(false);
   }, []);
 
@@ -664,7 +666,7 @@ function App() {
           </>
         )}
 
-        {!layout.isMobile && !showAppStickies && (
+        {!layout.isMobile && showIntroSticky && !showAppStickies && (
           <button
             type="button"
             className="desktop-sticky"
@@ -674,6 +676,7 @@ function App() {
             }}
             onClick={(e) => {
               e.stopPropagation();
+              setShowIntroSticky(false);
               desktopApps.find((a) => a.id === 'work')?.action();
             }}
           >

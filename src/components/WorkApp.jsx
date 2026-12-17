@@ -511,9 +511,9 @@ const WorkApp = () => (
       <div>
         <h2>Work</h2>
         <p>
-          Products I ship, quant research, and the rest of the lab from{' '}
+          Products, quant research, and open source from{' '}
           <a href="https://github.com/tylrcc" target="_blank" rel="noopener noreferrer">@tylrcc</a>.
-          Everything opens in a new tab.
+          {' '}Links open in a new tab.
         </p>
       </div>
     </header>
@@ -533,12 +533,8 @@ const WorkApp = () => (
             </div>
             <p className="work-card-desc work-card-desc--featured">{FOURSEAT.description}</p>
             <div className="work-fourseat-roles" aria-label="Board members">
-              {FOURSEAT.roles.map((role, i) => (
-                <span
-                  key={role}
-                  className="work-role-chip"
-                  style={{ animationDelay: `${0.12 + i * 0.08}s` }}
-                >
+              {FOURSEAT.roles.map((role) => (
+                <span key={role} className="work-role-chip">
                   {role}
                 </span>
               ))}

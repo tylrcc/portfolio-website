@@ -9,7 +9,7 @@ export const FOURSEAT = {
   url: FOURSEAT_URL,
   logo: '/linkedin/fourseat.png',
   description:
-    'Decision-intelligence workspace for founders and operators, connect your stack, surface cross-source anomalies, and convene a board of AI advisors that debate every signal into one actionable verdict.',
+    'A decision workspace for founders: connect your stack, surface cross-source anomalies, and let an AI board debate each signal into one verdict.',
   roles: ['Strategist', 'Finance', 'Tech', 'Contrarian', 'Chair'],
   tech: ['React', 'Node.js', 'LLMs', 'Vercel'],
 };
@@ -21,7 +21,7 @@ export const QUANT_ALGO = {
   title: 'Quant Algo',
   url: 'https://github.com/tylrcc/quantalgo-propfirms',
   description:
-    'Prop-firm oriented research stack: walk-forward validation, rank IC and factor hygiene, CVaR objectives with turnover constraints, post-cost simulation, and regime-aware blends.',
+    'Prop-firm research stack: walk-forward validation, factor hygiene, CVaR with turnover constraints, and post-cost regime-aware blends.',
   tech: ['Python', 'NumPy', 'SciPy', 'pandas'],
 };
 

@@ -1,8 +1,30 @@
 /*
  * Self-host the classic Mac system fonts so non-Mac platforms (Windows/Linux)
  * render the desktop identically. local() is listed first so macOS keeps using
- * its built-in Geneva/Monaco and never downloads these files.
+ * its built-in faces and never downloads these files.
+ * ChicagoFLF (public domain) + Charcoal stand in for Apple's Chicago/Charcoal.
  */
+@font-face {
+  font-family: 'ChicagoFLF';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local('Chicago'),
+    local('ChicagoFLF'),
+    url('/fonts/ChicagoFLF.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'CharcoalMac';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    local('Charcoal'),
+    url('/fonts/Charcoal.woff2') format('woff2');
+}
+
 @font-face {
   font-family: 'Geneva';
   font-style: normal;
@@ -34,11 +56,15 @@
   --mac-platinum: #cccccc;
   --mac-border-light: #eeeeee;
   --mac-border-dark: #666666;
+  --mac-ui: CharcoalMac, ChicagoFLF, Geneva, 'Lucida Grande', system-ui, sans-serif;
+  --mac-display: ChicagoFLF, CharcoalMac, Geneva, system-ui, sans-serif;
+  --mac-body: Geneva, CharcoalMac, 'Lucida Grande', system-ui, sans-serif;
+  --mac-mono: Monaco, Menlo, 'Courier New', monospace;
 }
 
 * {
   box-sizing: border-box;
-  font-family: Geneva, 'Lucida Grande', Chicago, Charcoal, system-ui, sans-serif;
+  font-family: var(--mac-body);
   -webkit-font-smoothing: none;
   font-smooth: never;
 }
@@ -718,7 +744,7 @@ body {
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -727,10 +753,12 @@ body {
   margin: 0;
   box-sizing: border-box;
   overflow: visible;
-  font-family: Geneva, 'Lucida Grande', Chicago, Charcoal, system-ui, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  font-family: var(--mac-body);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
 }
 
 .work-finder-chrome {
@@ -786,37 +814,41 @@ body {
 
 .work-intro-panel {
   display: flex;
-  gap: 14px;
-  align-items: flex-start;
+  gap: 12px;
+  align-items: center;
   border: 2px solid #000;
-  background: linear-gradient(180deg, #f6f6f6, #e2e2e2);
-  box-shadow: inset 1px 1px 0 #fff, 2px 2px 0 rgba(0, 0, 0, 0.12);
-  padding: 14px 16px;
+  background: #ececec;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #9a9a9a;
+  padding: 10px 12px;
 }
 
 .work-intro-icon img {
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
   image-rendering: pixelated;
 }
 
 .work-intro-panel h2 {
-  margin: 0 0 6px;
-  font-family: Chicago, Charcoal, Geneva, system-ui, sans-serif;
-  font-size: 22px;
-  font-weight: 700;
+  margin: 0 0 3px;
+  font-family: var(--mac-display);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .work-intro-panel p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
+  font-family: var(--mac-body);
+  font-size: 12px;
+  line-height: 1.35;
   color: #222;
+  max-width: 52ch;
 }
 
 .work-intro-panel a {
   color: #0000cc;
+  text-decoration: underline;
 }
 
 .work-stack {
@@ -929,8 +961,11 @@ body {
 
 .work-stack .work-card h3,
 .work-stack .work-mpw-body h3 {
-  font-size: 17px;
-  margin-bottom: 6px;
+  font-family: var(--mac-display);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  margin-bottom: 4px;
 }
 
 .work-stack .work-panel-logo {
@@ -1015,40 +1050,47 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 26px;
+  font-family: var(--mac-display);
+  font-size: 22px;
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
   border: 1px solid #000;
-  background: linear-gradient(180deg, #fff 0%, #e8e8e8 100%);
-  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
+  background: #f0f0f0;
+  box-shadow: inset 1px 1px 0 #fff, 1px 1px 0 rgba(0, 0, 0, 0.2);
 }
 
 .work-panel--fourseat .work-card-kicker,
 .work-panel--quant .work-card-kicker {
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  margin-bottom: 4px;
+  font-family: var(--mac-mono);
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 2px;
+  opacity: 0.75;
 }
 
 .work-panel--fourseat h3,
 .work-panel--quant h3 {
-  font-size: 21px;
+  font-family: var(--mac-display);
+  font-size: 18px;
+  font-weight: 400;
   margin-bottom: 0;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .work-panel--fourseat .work-card-desc--featured,
 .work-panel--quant .work-card-desc--featured {
-  font-size: 13px;
-  line-height: 1.52;
-  margin-bottom: 10px;
+  font-family: var(--mac-body);
+  font-size: 12px;
+  line-height: 1.4;
+  margin-bottom: 8px;
   display: block;
   overflow: visible;
   -webkit-line-clamp: unset;
+  color: #1a1a1a;
 }
 
 .work-panel--fourseat .work-fourseat-roles {
@@ -1058,7 +1100,7 @@ body {
 
 .work-panel--fourseat .work-role-chip {
   font-size: 10px;
-  padding: 3px 8px;
+  padding: 2px 6px;
 }
 
 .work-panel--fourseat .work-fourseat-mini-block {
@@ -1742,15 +1784,15 @@ body {
   flex: 1;
   min-width: 0;
   text-align: center;
-  font-family: Chicago, Charcoal, 'Geneva', 'Lucida Grande', system-ui, sans-serif;
+  font-family: var(--mac-display);
   font-size: 12px;
-  font-weight: bold;
+  font-weight: 400;
   line-height: 1.2;
   color: #000;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  -webkit-font-smoothing: antialiased;
+  -webkit-font-smoothing: none;
 }
 
 .work-mpw-body {
@@ -1758,14 +1800,15 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: 16px 16px 18px;
+  padding: 12px 12px 14px;
   background: #fff;
   color: #000;
   border-top: 1px solid #fff;
-  font-family: Chicago, Charcoal, 'Geneva', 'Lucida Grande', system-ui, sans-serif;
-  font-size: 14px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
+  font-family: var(--mac-body);
+  font-size: 12px;
+  line-height: 1.4;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
 }
 
 .work-mpw-body--quant-intro .work-card-desc:last-of-type {
@@ -1773,97 +1816,54 @@ body {
 }
 
 .work-card-kicker {
-  margin: 0 0 6px;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: #333;
-  opacity: 0.85;
+  margin: 0 0 4px;
+  font-family: var(--mac-mono);
+  font-size: 10px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #444;
 }
 
 .work-card h3,
 .work-mpw-body h3 {
-  margin: 0 0 10px;
-  font-size: 22px;
-  font-weight: bold;
-  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+  font-family: var(--mac-display);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .work-card-desc {
-  margin: 0 0 12px;
-  font-size: 14px;
-  line-height: 1.6;
+  margin: 0 0 10px;
+  font-family: var(--mac-body);
+  font-size: 12px;
+  line-height: 1.4;
   color: #111;
 }
 
 .work-card-desc--compact {
-  margin-bottom: 14px;
-  font-size: 13px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  line-height: 1.35;
   color: #222;
 }
 
 .work-fourseat-roles {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 4px 0 6px;
+  gap: 4px;
+  margin: 2px 0 8px;
 }
 
 .work-role-chip {
-  font-family: Monaco, Menlo, 'Courier New', monospace;
-  font-size: 11px;
-  font-weight: bold;
-  padding: 4px 10px;
-  border: 1px solid #000;
-  background: linear-gradient(180deg, #fff 0%, #e4e4e4 100%);
-  box-shadow:
-    inset 1px 1px 0 #fff,
-    2px 2px 0 rgba(0, 0, 0, 0.12);
-  animation:
-    work-role-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards,
-    work-role-glow 2.8s ease-in-out 0.65s infinite alternate;
-}
-
-.work-role-chip:nth-child(odd) {
-  animation:
-    work-role-pop-alt 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards,
-    work-role-glow 2.8s ease-in-out 0.65s infinite alternate;
-}
-
-@keyframes work-role-glow {
-  from {
-    box-shadow:
-      inset 1px 1px 0 #fff,
-      2px 2px 0 rgba(0, 0, 0, 0.12);
-  }
-  to {
-    box-shadow:
-      inset 1px 1px 0 #fff,
-      2px 2px 0 rgba(0, 0, 0, 0.18),
-      0 0 0 1px rgba(0, 0, 0, 0.06);
-  }
-}
-
-@keyframes work-role-pop {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes work-role-pop-alt {
-  from {
-    opacity: 0;
-    transform: translateX(-6px) rotate(-2deg);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0) rotate(0);
-  }
+  font-family: var(--mac-body);
+  font-size: 10px;
+  font-weight: 400;
+  padding: 2px 6px;
+  border: 1px solid #666;
+  background: #f3f3f3;
+  box-shadow: inset 1px 1px 0 #fff;
+  color: #222;
 }
 
 /* FourSeat: scaled live-site preview (opens fourseat.vercel.app) */
@@ -2200,10 +2200,10 @@ body {
   display: inline-block;
   align-self: flex-start;
   margin-top: auto;
-  padding: 7px 16px 8px;
-  font-size: 13px;
-  font-weight: bold;
-  font-family: Chicago, Charcoal, 'Geneva', 'Lucida Grande', system-ui, sans-serif;
+  padding: 5px 12px 6px;
+  font-size: 12px;
+  font-weight: 400;
+  font-family: var(--mac-display);
   color: #000;
   background: linear-gradient(180deg, #fff 0%, #d8d8d8 100%);
   border: 1px solid #000;
@@ -2391,21 +2391,22 @@ body {
 }
 
 .work-tech-label {
+  font-family: var(--mac-body);
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  text-transform: none;
+  letter-spacing: 0;
   color: #555;
   margin-right: 2px;
 }
 
 .work-tech-tag {
-  font-family: Monaco, Menlo, 'Courier New', monospace;
-  font-size: 11px;
-  font-weight: bold;
-  padding: 3px 8px;
+  font-family: var(--mac-mono);
+  font-size: 10px;
+  font-weight: 400;
+  padding: 2px 6px;
   color: #1b1b1b;
-  background: linear-gradient(180deg, #fbfbfb 0%, #e0e0e0 100%);
-  border: 1px solid #7a7a7a;
+  background: #f4f4f4;
+  border: 1px solid #888;
   box-shadow: inset 1px 1px 0 #fff;
 }
 
@@ -2609,10 +2610,10 @@ body {
 }
 
 .work-connect-label {
-  font-family: Chicago, Charcoal, 'Geneva', 'Lucida Grande', system-ui, sans-serif;
-  font-size: 14px;
-  font-weight: bold;
-  -webkit-font-smoothing: antialiased;
+  font-family: var(--mac-display);
+  font-size: 13px;
+  font-weight: 400;
+  -webkit-font-smoothing: none;
 }
 
 .work-connect-links {
@@ -2643,10 +2644,10 @@ body {
 }
 
 .work-connect-link-name {
-  font-family: Chicago, Charcoal, 'Geneva', 'Lucida Grande', system-ui, sans-serif;
-  font-size: 13px;
-  font-weight: bold;
-  -webkit-font-smoothing: antialiased;
+  font-family: var(--mac-display);
+  font-size: 12px;
+  font-weight: 400;
+  -webkit-font-smoothing: none;
 }
 
 .work-connect-link-handle {
