@@ -236,7 +236,7 @@ body {
 }
 
 .mac-titlebar {
-  height: 24px;
+  height: 26px;
   background: var(--mac-platinum);
   border-bottom: 2px solid var(--mac-black);
   display: flex;
@@ -269,18 +269,22 @@ body {
 
 .mac-titlebar-text {
   background: var(--mac-platinum);
-  padding: 0 10px;
-  font-weight: bold;
-  font-size: 1.2rem;
+  padding: 1px 10px 0;
+  font-family: var(--mac-display);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1;
   z-index: 2;
   position: absolute;
   left: 50%;
-  transform: translateX(-50%);
+  top: 50%;
+  transform: translate(-50%, -50%);
   white-space: nowrap;
   max-width: calc(100% - 70px);
   overflow: hidden;
   text-overflow: ellipsis;
   text-align: center;
+  -webkit-font-smoothing: none;
 }
 
 .mac-close-btn {
@@ -1064,12 +1068,12 @@ body {
 
 .work-panel--fourseat .work-card-kicker,
 .work-panel--quant .work-card-kicker {
-  font-family: var(--mac-mono);
-  font-size: 10px;
+  font-family: var(--mac-body);
+  font-size: 11px;
   letter-spacing: 0;
   text-transform: none;
   margin-bottom: 2px;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 .work-panel--fourseat h3,
