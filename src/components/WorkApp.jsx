@@ -1,131 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   CONNECT_LINKS,
+  EQUITY_EVALS,
   FOURSEAT,
   FOURSEAT_URL,
   MORE_PROJECTS,
   PINNED_OPENSOURCE,
-  QUANT_ALGO,
 } from '../data/workProjects';
-
-const CODE_LINES = [
-  { key: 'l1', parts: [{ c: 'kw', t: 'import' }, { c: 'pl', t: ' numpy ' }, { c: 'kw', t: 'as' }, { c: 'var', t: ' np' }] },
-  { key: 'l2', parts: [{ c: 'kw', t: 'from' }, { c: 'pl', t: ' dataclasses ' }, { c: 'kw', t: ' import' }, { c: 'fn', t: ' dataclass' }] },
-  { key: 'l3', parts: [{ c: 'kw', t: 'from' }, { c: 'pl', t: ' scipy.optimize ' }, { c: 'kw', t: 'import' }, { c: 'fn', t: ' minimize' }] },
-  { key: 'l4', parts: [] },
-  { key: 'l5', parts: [{ c: 'mod', t: '@dataclass' }] },
-  {
-    key: 'l6',
-    parts: [
-      { c: 'kw', t: 'class' },
-      { c: 'fn', t: ' WalkForwardConfig' },
-      { c: 'pl', t: ':' },
-    ],
-  },
-  {
-    key: 'l7',
-    parts: [
-      { c: 'pl', t: '    ' },
-      { c: 'var', t: 'train_days' },
-      { c: 'pl', t: ': int = ' },
-      { c: 'num', t: '252' },
-    ],
-  },
-  {
-    key: 'l7b',
-    parts: [
-      { c: 'pl', t: '    ' },
-      { c: 'var', t: 'test_days' },
-      { c: 'pl', t: ': int = ' },
-      { c: 'num', t: '21' },
-    ],
-  },
-  {
-    key: 'l8',
-    parts: [
-      { c: 'pl', t: '    ' },
-      { c: 'var', t: 'embargo' },
-      { c: 'pl', t: ': int = ' },
-      { c: 'num', t: '5' },
-      { c: 'pl', t: '  # purged CV gap' },
-    ],
-  },
-  { key: 'l9', parts: [] },
-  {
-    key: 'l10',
-    parts: [
-      { c: 'kw', t: 'def' },
-      { c: 'fn', t: ' factor_ic' },
-      { c: 'pl', t: '(' },
-      { c: 'var', t: 'f' },
-      { c: 'pl', t: ', ' },
-      { c: 'var', t: 'fwd_ret' },
-      { c: 'pl', t: ', ' },
-      { c: 'var', t: 'w' },
-      { c: 'pl', t: '):' },
-    ],
-  },
-  {
-    key: 'l11',
-    parts: [
-      { c: 'pl', t: '    ' },
-      { c: 'var', t: 'rank_f' },
-      { c: 'pl', t: ' = f.rank(pct=' },
-      { c: 'kw', t: 'True' },
-      { c: 'pl', t: ')' },
-    ],
-  },
-  {
-    key: 'l12',
-    parts: [
-      { c: 'pl', t: '    ' },
-      { c: 'var', t: 'rank_r' },
-      { c: 'pl', t: ' = fwd_ret.rank(pct=' },
-      { c: 'kw', t: 'True' },
-      { c: 'pl', t: ')' },
-    ],
-  },
-  {
-    key: 'l13',
-    parts: [
-      { c: 'pl', t: '    ' },
-      { c: 'kw', t: 'return' },
-      { c: 'pl', t: ' float((' },
-      { c: 'var', t: 'rank_f' },
-      { c: 'pl', t: ' * ' },
-      { c: 'var', t: 'rank_r' },
-      { c: 'pl', t: ' * ' },
-      { c: 'var', t: 'w' },
-      { c: 'pl', t: ').sum() / ' },
-      { c: 'var', t: 'w' },
-      { c: 'pl', t: '.sum())' },
-    ],
-  },
-];
-
-const TERMINAL_LINES = [
-  '$ python engine/run_walk_forward.py --regime-neutral --cost-bps 12',
-  'Loaded 4.18M bars | universe: liquid_large_cap | factors: 38',
-  'Walk-forward: 48 windows | train 252d | test 21d | embargo 5d',
-  'Median OOS Sharpe: 2.31  | Calmar: 1.82  | Max DD: -5.1%',
-  'Mean rank IC: 0.14 (t=3.8)  | turnover ann. 0.41×',
-  'Post-cost net alpha (blend): +418 bps  | ADMM risk overlay: 41ms',
-];
-
-function renderLinePartial(line, maxChars) {
-  let left = maxChars;
-  return line.parts.map((p, j) => {
-    if (left <= 0) return null;
-    const take = Math.min(p.t.length, left);
-    left -= take;
-    if (take <= 0) return null;
-    return (
-      <span key={j} className={`q-${p.c}`}>
-        {p.t.slice(0, take)}
-      </span>
-    );
-  });
-}
 
 function MpwTitlebar({ title }) {
   return (
@@ -195,7 +76,6 @@ function FourSeatMiniPreview() {
       const width = node.clientWidth;
       const height = node.clientHeight;
       if (!width || !height) return;
-      // Cover the viewport (crop edges) so letterboxing never exposes the browser chrome.
       setPreviewScale(Math.max(width / FOURSEAT_PREVIEW_W, height / FOURSEAT_PREVIEW_H));
     };
 
@@ -252,77 +132,48 @@ function FourSeatMiniPreview() {
         </div>
       </div>
       <span className="work-fourseat-mini-caption">
-        Live preview, opens <strong>fourseat.dev</strong>
+        Live preview · <strong>fourseat.dev</strong>
       </span>
     </a>
   );
 }
 
-function QuantCodeDemo() {
-  const [lineIdx, setLineIdx] = useState(0);
-  const [charIdx, setCharIdx] = useState(0);
+function EquityEvalsReport() {
+  const [revealed, setRevealed] = useState(0);
 
   useEffect(() => {
-    if (lineIdx >= CODE_LINES.length) return undefined;
-    const line = CODE_LINES[lineIdx];
-    const len = line.parts.reduce((n, p) => n + p.t.length, 0);
-    const delay = charIdx < len ? 4 : lineIdx === CODE_LINES.length - 1 ? 380 : 26;
-    const id = window.setTimeout(() => {
-      if (charIdx < len) {
-        setCharIdx((c) => c + 1);
-      } else {
-        setLineIdx((l) => l + 1);
-        setCharIdx(0);
-      }
-    }, delay);
+    if (revealed >= EQUITY_EVALS.tasks.length) return undefined;
+    const id = window.setTimeout(() => setRevealed((n) => n + 1), 70);
     return () => window.clearTimeout(id);
-  }, [lineIdx, charIdx]);
-
-  const visible = [];
-  for (let i = 0; i < lineIdx; i += 1) {
-    visible.push({ line: CODE_LINES[i], full: true });
-  }
-  if (lineIdx < CODE_LINES.length) {
-    visible.push({ line: CODE_LINES[lineIdx], full: false, max: charIdx });
-  }
+  }, [revealed]);
 
   return (
-    <div className="quant-demo">
-      <div className="quant-window">
-        <MpwTitlebar title="MPW:quantalgo-propfirms:walk_forward.py" />
-        <pre className="quant-code">
-          {visible.map(({ line, full, max }) => (
-            <div key={line.key} className="quant-code-line">
-              {full
-                ? line.parts.map((p, j) => (
-                    <span key={j} className={`q-${p.c}`}>{p.t}</span>
-                  ))
-                : renderLinePartial(line, max)}
-            </div>
-          ))}
-          {lineIdx < CODE_LINES.length && <span className="quant-cursor">▍</span>}
-        </pre>
-      </div>
-      <div className="quant-terminal">
-        <MpwTitlebar title="MPW Shell, Output" />
-        <div className={`quant-terminal-body${lineIdx >= CODE_LINES.length ? ' quant-terminal-body--live' : ''}`}>
-          {TERMINAL_LINES.map((t, i) => {
-            const live = lineIdx >= CODE_LINES.length;
-            return (
-              <div
-                key={i}
-                className={[
-                  i === 0 ? 'quant-term-cmd' : 'quant-term-line',
-                  live ? null : 'quant-term-line--reserved',
-                ].filter(Boolean).join(' ')}
-                style={live ? { animationDelay: `${i * 0.06}s` } : undefined}
-                aria-hidden={!live}
-              >
-                {t}
-              </div>
-            );
-          })}
+    <div className="work-evals-report" aria-label="Latest eval results">
+      <div className="work-evals-scoreboard">
+        <div className="work-evals-score-main">
+          <span className="work-evals-score-label">Overall</span>
+          <span className="work-evals-score-value">{EQUITY_EVALS.score}</span>
         </div>
+        <div className="work-evals-score-side">
+          <span className="work-evals-pass">{EQUITY_EVALS.cases} pass</span>
+          <span className="work-evals-meta">≥ 0.80 threshold · deterministic graders</span>
+        </div>
+      </div>
+      <div className="work-evals-table">
+        <div className="work-evals-row work-evals-row--head">
+          <span>Task</span>
+          <span>Score</span>
+        </div>
+        {EQUITY_EVALS.tasks.map((task, i) => (
+          <div
+            key={task.name}
+            className={`work-evals-row${i < revealed ? ' work-evals-row--live' : ''}`}
+            style={{ animationDelay: `${i * 0.05}s` }}
+          >
+            <span>{task.name}</span>
+            <span className="work-evals-row-score">{task.score}</span>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -385,25 +236,83 @@ function TapelineDemo() {
   );
 }
 
+function LlmfitDemo() {
+  const rows = [
+    { model: 'Qwen3-8B Q4', fit: 'yes', tok: '48 t/s' },
+    { model: 'Llama-3.1-70B Q3', fit: 'tight', tok: '9 t/s' },
+    { model: 'DeepSeek-R1-32B', fit: 'no', tok: '—' },
+  ];
+  return (
+    <div className="work-oss-demo work-oss-demo--llmfit" aria-hidden="true">
+      <div className="work-oss-demo-chrome">
+        <span className="work-oss-demo-status">
+          <span className="work-oss-demo-pulse" />
+          local probe · 24 GB
+        </span>
+        <span className="work-oss-demo-metric">Ollama</span>
+      </div>
+      <div className="work-llmfit-table">
+        {rows.map((r) => (
+          <div key={r.model} className="work-llmfit-row">
+            <span className="work-llmfit-model">{r.model}</span>
+            <span className={`work-llmfit-fit work-llmfit-fit--${r.fit}`}>{r.fit}</span>
+            <span className="work-llmfit-tok">{r.tok}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function HearthDemo() {
+  return (
+    <div className="work-oss-demo work-oss-demo--hearth" aria-hidden="true">
+      <div className="work-oss-demo-chrome">
+        <span className="work-oss-demo-status">
+          <span className="work-oss-demo-pulse" />
+          offline · redacting
+        </span>
+        <span className="work-oss-demo-metric">0 leaks</span>
+      </div>
+      <pre className="work-hearth-term">
+        <span className="work-hearth-cmd">$ hearth redact notes.md</span>
+        {'\n'}
+        <span>ssn → [REDACTED]</span>
+        {'\n'}
+        <span>api_key → [REDACTED]</span>
+        {'\n'}
+        <span className="work-hearth-ok">2 secrets scrubbed · local only</span>
+      </pre>
+    </div>
+  );
+}
+
+const OSS_DEMOS = {
+  'tremor-mesh': TremorMeshDemo,
+  llmfit: LlmfitDemo,
+  tapeline: TapelineDemo,
+  hearth: HearthDemo,
+};
+
 function OssProjectPanel({ project, panelIndex }) {
   const Demo = OSS_DEMOS[project.id];
   return (
     <article
       className={`work-panel work-panel--oss work-panel--${project.id}`}
-      style={{ animationDelay: `${0.12 + panelIndex * 0.06}s` }}
+      style={{ animationDelay: `${0.1 + panelIndex * 0.05}s` }}
     >
       <div className="work-mpw-shell">
         <MpwTitlebar title={`Macintosh HD:Projects:${project.name}`} />
         <div className="work-mpw-body work-mpw-body--oss">
           <div className="work-panel-head work-panel-head--oss">
-            <span className="work-oss-panel-icon" aria-hidden="true">{project.icon}</span>
+            <span className="work-oss-panel-icon" aria-hidden="true">{project.glyph}</span>
             <div>
               <p className="work-card-kicker">Open source</p>
               <h3>{project.title}</h3>
             </div>
           </div>
           <p className="work-card-desc work-card-desc--compact">{project.description}</p>
-          <Demo />
+          {Demo ? <Demo /> : null}
           <div className="work-card-footer">
             <TechTags items={project.tech} />
             <MacButton href={project.url}>View on GitHub →</MacButton>
@@ -413,11 +322,6 @@ function OssProjectPanel({ project, panelIndex }) {
     </article>
   );
 }
-
-const OSS_DEMOS = {
-  'tremor-mesh': TremorMeshDemo,
-  tapeline: TapelineDemo,
-};
 
 function ProjectRow({ project, rowIndex }) {
   const href = project.live || project.url;
@@ -432,10 +336,10 @@ function ProjectRow({ project, rowIndex }) {
   return (
     <Tag
       className={`work-oss-row${isLink ? '' : ' work-oss-row--private'}`}
-      style={{ animationDelay: `${0.1 + rowIndex * 0.07}s` }}
+      style={{ animationDelay: `${0.08 + rowIndex * 0.05}s` }}
       {...linkProps}
     >
-      <span className="work-oss-row-icon" aria-hidden="true">{project.icon}</span>
+      <span className="work-oss-row-icon" aria-hidden="true">{project.glyph}</span>
       <span className="work-oss-row-main">
         <span className="work-oss-row-name">{project.title}</span>
         <span className="work-oss-row-desc">{project.description}</span>
@@ -445,7 +349,7 @@ function ProjectRow({ project, rowIndex }) {
         {liveDomain ? (
           <span className="work-live-chip">{liveDomain} ↗</span>
         ) : project.isPrivate ? (
-          <span className="work-priv-chip">🔒 Private</span>
+          <span className="work-priv-chip">Private</span>
         ) : (
           <span className="work-oss-row-lang">
             {project.language}
@@ -466,7 +370,7 @@ function ProjectsFolder() {
         <div className="work-folder-infobar" aria-hidden="true">
           <span>{MORE_PROJECTS.length} items</span>
           <span>github.com/tylrcc</span>
-          <span>1.9 GB available</span>
+          <span>lab folder</span>
         </div>
         <div className="work-oss-list work-oss-list--folder">
           {MORE_PROJECTS.map((p, i) => (
@@ -511,7 +415,7 @@ const WorkApp = () => (
       <div>
         <h2>Work</h2>
         <p>
-          Products, quant research, and open source from{' '}
+          Products, research, and open source from{' '}
           <a href="https://github.com/tylrcc" target="_blank" rel="noopener noreferrer">@tylrcc</a>.
           {' '}Links open in a new tab.
         </p>
@@ -520,62 +424,64 @@ const WorkApp = () => (
 
     <div className="work-stack">
       <div className="work-featured">
-      <article className="work-panel work-panel--fourseat">
-        <div className="work-mpw-shell">
-          <MpwTitlebar title={`Macintosh HD:Projects:${FOURSEAT.name}`} />
-          <div className="work-mpw-body">
-            <div className="work-panel-head">
-              <img src={FOURSEAT.logo} alt="" className="work-panel-logo" />
-              <div>
-                <p className="work-card-kicker">{FOURSEAT.kicker}</p>
-                <h3>{FOURSEAT.title}</h3>
+        <article className="work-panel work-panel--fourseat">
+          <div className="work-mpw-shell">
+            <MpwTitlebar title={`Macintosh HD:Projects:${FOURSEAT.name}`} />
+            <div className="work-mpw-body">
+              <div className="work-panel-head">
+                <img src={FOURSEAT.logo} alt="" className="work-panel-logo" />
+                <div>
+                  <p className="work-card-kicker">{FOURSEAT.kicker}</p>
+                  <h3>{FOURSEAT.title}</h3>
+                </div>
+              </div>
+              <p className="work-card-desc work-card-desc--featured">{FOURSEAT.description}</p>
+              <div className="work-fourseat-roles" aria-label="Board members">
+                {FOURSEAT.roles.map((role) => (
+                  <span key={role} className="work-role-chip">
+                    {role}
+                  </span>
+                ))}
+              </div>
+              <FourSeatMiniPreview />
+              <div className="work-card-footer">
+                <TechTags items={FOURSEAT.tech} />
+                <MacButton href={FOURSEAT.url}>Open fourseat.dev →</MacButton>
               </div>
             </div>
-            <p className="work-card-desc work-card-desc--featured">{FOURSEAT.description}</p>
-            <div className="work-fourseat-roles" aria-label="Board members">
-              {FOURSEAT.roles.map((role) => (
-                <span key={role} className="work-role-chip">
-                  {role}
-                </span>
-              ))}
-            </div>
-            <FourSeatMiniPreview />
-            <div className="work-card-footer">
-              <TechTags items={FOURSEAT.tech} />
-              <MacButton href={FOURSEAT.url}>Open fourseat.dev →</MacButton>
-            </div>
           </div>
-        </div>
-      </article>
+        </article>
 
-      <article className="work-panel work-panel--quant">
-        <div className="work-mpw-shell">
-          <MpwTitlebar title={`Macintosh HD:Projects:${QUANT_ALGO.name}`} />
-          <div className="work-mpw-body work-mpw-body--quant work-mpw-body--featured">
-            <div className="work-panel-head">
-              <span className="work-panel-logo work-panel-logo--quant" aria-hidden="true">∑</span>
-              <div>
-                <p className="work-card-kicker">{QUANT_ALGO.kicker}</p>
-                <h3>{QUANT_ALGO.title}</h3>
+        <article className="work-panel work-panel--evals">
+          <div className="work-mpw-shell">
+            <MpwTitlebar title={`Macintosh HD:Projects:${EQUITY_EVALS.name}`} />
+            <div className="work-mpw-body work-mpw-body--evals work-mpw-body--featured">
+              <div className="work-panel-head">
+                <span className="work-panel-logo work-panel-logo--evals" aria-hidden="true">
+                  EV
+                </span>
+                <div>
+                  <p className="work-card-kicker">{EQUITY_EVALS.kicker}</p>
+                  <h3>{EQUITY_EVALS.title}</h3>
+                </div>
+              </div>
+              <p className="work-card-desc work-card-desc--featured">{EQUITY_EVALS.description}</p>
+              <div className="work-evals-wrap">
+                <EquityEvalsReport />
+              </div>
+              <div className="work-card-footer">
+                <TechTags items={EQUITY_EVALS.tech} />
+                <MacButton href={EQUITY_EVALS.url}>View on GitHub →</MacButton>
               </div>
             </div>
-            <p className="work-card-desc work-card-desc--featured">{QUANT_ALGO.description}</p>
-            <div className="work-quant-demo-wrap">
-              <QuantCodeDemo />
-            </div>
-            <div className="work-card-footer">
-              <TechTags items={QUANT_ALGO.tech} />
-              <MacButton href={QUANT_ALGO.url}>View on GitHub →</MacButton>
-            </div>
           </div>
-        </div>
-      </article>
+        </article>
       </div>
 
-      <div className="work-oss-grid">
-      {PINNED_OPENSOURCE.map((project, i) => (
-        <OssProjectPanel key={project.id} project={project} panelIndex={i} />
-      ))}
+      <div className="work-oss-grid work-oss-grid--four">
+        {PINNED_OPENSOURCE.map((project, i) => (
+          <OssProjectPanel key={project.id} project={project} panelIndex={i} />
+        ))}
       </div>
 
       <ProjectsFolder />

@@ -14,18 +14,31 @@ export const FOURSEAT = {
   tech: ['React', 'Node.js', 'LLMs', 'Vercel'],
 };
 
-export const QUANT_ALGO = {
-  id: 'quantalgo',
-  name: 'quantalgo-propfirms',
-  kicker: 'Quant research',
-  title: 'Quant Algo',
-  url: 'https://github.com/tylrcc/quantalgo-propfirms',
+/** Newest research piece — featured beside Fourseat. */
+export const EQUITY_EVALS = {
+  id: 'equity-evals',
+  name: 'equity-research-evals',
+  kicker: 'Research',
+  title: 'Equity Research Evals',
+  url: 'https://github.com/tylrcc/equity-research-evals',
   description:
-    'Prop-firm research stack: walk-forward validation, factor hygiene, CVaR with turnover constraints, and post-cost regime-aware blends.',
-  tech: ['Python', 'NumPy', 'SciPy', 'pandas'],
+    'Graded suite for fundamental equity associate work: human-solved gold answers, deterministic graders, published scores. Proof, not claims.',
+  score: '98.6%',
+  cases: '15/15',
+  tech: ['Python', 'Evals', 'Finance'],
+  tasks: [
+    { name: 'Earnings summary', score: '96%' },
+    { name: 'Guidance extraction', score: '100%' },
+    { name: 'Margin analysis', score: '96%' },
+    { name: 'Risk extraction', score: '100%' },
+    { name: 'Valuation comps', score: '100%' },
+    { name: 'Cash-flow quality', score: '100%' },
+    { name: 'Bull / bear thesis', score: '100%' },
+    { name: 'Segment breakdown', score: '100%' },
+  ],
 };
 
-/** Pinned on github.com/tylrcc (excluding quantalgo, shown above). */
+/** Pinned open-source highlights. */
 export const PINNED_OPENSOURCE = [
   {
     id: 'tremor-mesh',
@@ -33,11 +46,23 @@ export const PINNED_OPENSOURCE = [
     title: 'Tremor Mesh',
     url: 'https://github.com/tylrcc/tremor-mesh',
     description:
-      'A $15 seismometer in every home, open-source distributed earthquake early-warning sensor mesh (ESP32 + MEMS).',
+      'A $15 seismometer in every home — open-source distributed earthquake early-warning mesh (ESP32 + MEMS).',
+    language: 'Python',
+    stars: 3,
+    tech: ['Python', 'ESP32', 'IoT'],
+    glyph: 'TM',
+  },
+  {
+    id: 'llmfit',
+    name: 'llmfit',
+    title: 'LLMfit',
+    url: 'https://github.com/tylrcc/llmfit',
+    description:
+      'Right-size local LLMs for your hardware: what runs, at what quant, how fast. Ollama, llama.cpp, MLX, LM Studio, vLLM.',
     language: 'Python',
     stars: 2,
-    tech: ['Python', 'ESP32', 'IoT'],
-    icon: '🌐',
+    tech: ['Python', 'CLI', 'Local LLM'],
+    glyph: 'LF',
   },
   {
     id: 'tapeline',
@@ -45,28 +70,42 @@ export const PINNED_OPENSOURCE = [
     title: 'Tapeline',
     url: 'https://github.com/tylrcc/tapeline',
     description:
-      'FPGA hardware that computes live price averages (moving average & VWAP) as trades arrive, so trading software doesn\'t have to.',
+      'FPGA core that computes live moving averages and VWAP as trades arrive, so trading software does not have to.',
     language: 'Python',
     stars: 0,
-    tech: ['Python', 'FPGA', 'HFT'],
-    icon: '⚡',
+    tech: ['Verilog', 'FPGA', 'HFT'],
+    glyph: 'TL',
+  },
+  {
+    id: 'hearth',
+    name: 'hearth',
+    title: 'Hearth',
+    url: 'https://github.com/tylrcc/hearth',
+    description:
+      'Local-LLM terminal tools: redact secrets and PII, search code by meaning — 100% offline.',
+    language: 'Python',
+    stars: 0,
+    tech: ['Python', 'CLI', 'Privacy'],
+    glyph: 'HH',
   },
 ];
 
-/** Everything else on github.com/tylrcc worth a look, shown as a Finder list. */
+/**
+ * Everything else worth a look, Finder list.
+ * Racketfit stays last per portfolio preference.
+ */
 export const MORE_PROJECTS = [
   {
-    id: 'racketfit',
-    name: 'racketfit',
-    title: 'Racketfit',
-    url: 'https://github.com/tylrcc/racketfit',
-    live: 'https://racketfit.vercel.app',
+    id: 'quantalgo',
+    name: 'quantalgo-propfirms',
+    title: 'Quant Algo',
+    url: 'https://github.com/tylrcc/quantalgo-propfirms',
     description:
-      'Take a quiz, get your complete tennis setup, racket, string, tension, and grip size. 158 rackets and 49 strings.',
-    language: 'JavaScript',
+      'Prop-firm research stack: walk-forward validation, factor hygiene, CVaR with turnover constraints.',
+    language: 'Python',
     stars: 1,
-    icon: '🎾',
-    kind: 'Web app',
+    glyph: '∑',
+    kind: 'Quant',
   },
   {
     id: 'glasskin',
@@ -75,36 +114,12 @@ export const MORE_PROJECTS = [
     url: null,
     live: 'https://glasskin.vercel.app',
     description:
-      'Snap a photo of any skincare label and Glasskin decodes it, endocrine disruptors, pore-cloggers, allergens, and K-beauty actives in plain English.',
+      'Snap a skincare label photo and decode endocrine disruptors, pore-cloggers, allergens, and K-beauty actives.',
     language: 'TypeScript',
     stars: null,
-    icon: '🧴',
+    glyph: 'GK',
     kind: 'Product',
     isPrivate: true,
-  },
-  {
-    id: 'llmfit',
-    name: 'llmfit',
-    title: 'LLMfit',
-    url: 'https://github.com/tylrcc/llmfit',
-    description:
-      'Right-size local LLMs for your hardware, what your machine can run, at what quant, how fast. 100% local.',
-    language: 'Python',
-    stars: 1,
-    icon: '🧠',
-    kind: 'CLI tool',
-  },
-  {
-    id: 'hearth',
-    name: 'hearth',
-    title: 'Hearth',
-    url: 'https://github.com/tylrcc/hearth',
-    description:
-      'Local-LLM tools for your terminal, redact secrets and PII, search code by meaning, 100% offline.',
-    language: 'Python',
-    stars: 0,
-    icon: '🔥',
-    kind: 'CLI tool',
   },
   {
     id: 'concourse',
@@ -113,10 +128,10 @@ export const MORE_PROJECTS = [
     url: 'https://github.com/tylrcc/concourse',
     live: 'https://starcourse.vercel.app',
     description:
-      'The operating layer for group hospitality, venue marketplace, benchmarking insights, and a 14-market growth watchlist.',
+      'Operating layer for group hospitality: venue marketplace, benchmarking insights, and a 14-market growth watchlist.',
     language: 'HTML',
     stars: 0,
-    icon: '🥂',
+    glyph: 'CC',
     kind: 'Web app',
   },
   {
@@ -125,10 +140,23 @@ export const MORE_PROJECTS = [
     title: 'Pebble',
     url: 'https://github.com/tylrcc/pebble',
     description:
-      'A clean personal finance app with budgets, accounts, net worth, and proactive money moves.',
+      'Personal finance app with budgets, accounts, net worth, and proactive money moves.',
     language: 'TypeScript',
     stars: 0,
-    icon: '🪙',
+    glyph: 'PB',
+    kind: 'Web app',
+  },
+  {
+    id: 'racketfit',
+    name: 'racketfit',
+    title: 'Racketfit',
+    url: 'https://github.com/tylrcc/racketfit',
+    live: 'https://racketfit.vercel.app',
+    description:
+      'Quiz → full tennis setup: racket, string, tension, grip. 158 rackets and 49 strings.',
+    language: 'JavaScript',
+    stars: 1,
+    glyph: 'RF',
     kind: 'Web app',
   },
 ];
